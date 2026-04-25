@@ -1,0 +1,37 @@
+@startuml namespace
+title Course Registration System - Context Map
+left to right direction
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam rectangle {
+  RoundCorner 12
+  BackgroundColor #F8F9FA
+  BorderColor #444444
+}
+skinparam note {
+  BackgroundColor #FFF8DC
+  BorderColor #999999
+}
+
+rectangle "Student Management\n<<Supporting Domain>>" as SM
+rectangle "Course Registration\n<<Core Domain>>" as CR
+
+SM --> CR : provides student information\n(Upstream / Downstream)
+
+note left of SM
+Manages student identity
+and basic student data.
+end note
+
+note right of CR
+Enforces enrollment rules:
+- capacity validation
+- duplicate enrollment prevention
+end note
+
+note bottom of CR
+Generic / infrastructure concerns:
+JSON persistence and web interface.
+end note
+
+@enduml

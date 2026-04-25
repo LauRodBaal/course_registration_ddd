@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Registration System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Course Registration System</h1>
+        <p>Select an option:</p>
+
+        <div class="nav-links">
+            <a href="{{ url_for('students') }}">Manage Students</a>
+            <a href="{{ url_for('courses') }}">Manage Courses</a>
+            <a href="{{ url_for('enrollments') }}">Manage Enrollments</a>
+        </div>
+    </div>
+</body>
+</html>

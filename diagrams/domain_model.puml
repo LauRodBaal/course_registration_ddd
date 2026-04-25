@@ -1,0 +1,64 @@
+@startuml namespace
+title Domain Model - Course Registration System
+
+class Student {
+  - student_id: StudentId
+  - name: String
+  - email: String
+}
+
+class Course {
+  - course_code: CourseCode
+  - title: String
+  - capacity: int
+  - enrolled_count: int
+  + has_available_slot(): bool
+}
+
+class Enrollment {
+  - student_id: StudentId
+  - course_code: CourseCode
+}
+
+class StudentId {
+  - value: String
+}
+
+class CourseCode {
+  - value: String
+}
+
+class RegistrationService {
+  + register_student(student_id, course_code)
+}
+
+class StudentRepository {
+  + add(student)
+  + get_by_id(student_id)
+  + get_all()
+}
+
+class CourseRepository {
+  + add(course)
+  + get_by_code(course_code)
+  + get_all()
+}
+
+class EnrollmentRepository {
+  + add(enrollment)
+  + exists(student_id, course_code)
+  + get_all()
+}
+
+Student --> StudentId
+Course --> CourseCode
+Enrollment --> StudentId
+Enrollment --> CourseCode
+
+RegistrationService --> StudentRepository
+RegistrationService --> CourseRepository
+RegistrationService --> EnrollmentRepository
+
+Enrollment --> Student
+Enrollment --> Course
+@enduml

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enrollments</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Enrollments</h1>
+
+        <a class="back-link" href="{{ url_for('index') }}">← Back to Home</a>
+
+        {% if message %}
+            <p class="message">{{ message }}</p>
+        {% endif %}
+
+        <form method="POST">
+            <select name="student_id" required>
+                <option value="">Select Student</option>
+                {% for student in students %}
+                    <option value="{{ student.student_id }}">{{ student.student_id }} - {{ student.name }}</option>
+                {% endfor %}
+            </select>
+
+            <select name="course_code" required>
+                <option value="">Select Course</option>
+                {% for course in courses %}
+                    <option value="{{ course.course_code }}">{{ course.course_code }} - {{ course.title }}</option>
+                {% endfor %}
+            </select>
+
+            <button type="submit">Enroll Student</button>
+        </form>
+
+        <h2>Enrollment Records</h2>
+        <table>
+            <tr>
+                <th>Student ID</th>
+                <th>Course Code</th>
+            </tr>
+            {% for enrollment in enrollments %}
+            <tr>
+                <td>{{ enrollment.student_id }}</td>
+                <td>{{ enrollment.course_code }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+</html>

@@ -1,0 +1,14 @@
+[
+  {
+    "course_code": "11111",
+    "title": "Software Engineering II",
+    "capacity": 5,
+    "enrolled_count": 1
+  },
+  {
+    "course_code": "7777",
+    "title": "Web 1",
+    "capacity": 2,
+    "enrolled_count": 2
+  }
+]
